@@ -487,7 +487,7 @@ button {
 /* Scroll indicator */
 .hero__scroll-indicator {
   position: absolute;
-  bottom: 2.5rem;
+  bottom: 1rem;
   left: 0;
   right: 0;
   margin: 0 auto;
@@ -640,6 +640,41 @@ button {
   font-size: var(--fs-base);
   color: var(--clr-gray-500);
   line-height: 1.8;
+}
+
+/* Video wrapper with play button */
+.video-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.video-play-btn {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.video-play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-play-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .video-play-btn {
+    display: block;
+  }
 }
 
 .why-us__image-placeholder {

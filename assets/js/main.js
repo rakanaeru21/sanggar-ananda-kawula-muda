@@ -208,7 +208,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 8. PARALLAX SUBTLE on Hero (Desktop only) ─── */
+  /* ── 8. VIDEO HOVER PLAY ────────────────────────── */
+  const hoverVideo = document.getElementById('vidAkting');
+  const vidPlayBtn = document.getElementById('vidPlayBtn');
+  if (hoverVideo) {
+    hoverVideo.pause();
+    hoverVideo.currentTime = 0;
+
+    // Desktop: hover to play
+    hoverVideo.addEventListener('mouseenter', () => hoverVideo.play());
+    hoverVideo.addEventListener('mouseleave', () => {
+      hoverVideo.pause();
+    });
+
+    // Mobile: tap play button
+    if (vidPlayBtn) {
+      vidPlayBtn.addEventListener('click', () => {
+        if (hoverVideo.paused) {
+          hoverVideo.play();
+          vidPlayBtn.classList.add('hidden');
+        } else {
+          hoverVideo.pause();
+          vidPlayBtn.classList.remove('hidden');
+        }
+      });
+
+      // Also allow tapping the video itself to pause on mobile
+      hoverVideo.addEventListener('click', () => {
+        if (window.innerWidth <= 768 && !hoverVideo.paused) {
+          hoverVideo.pause();
+          vidPlayBtn.classList.remove('hidden');
+        }
+      });
+
+      // Show play button again when video ends (loop will restart)
+      hoverVideo.addEventListener('ended', () => {
+        vidPlayBtn.classList.remove('hidden');
+      });
+    }
+  }
+
+  /* ── 9. PARALLAX SUBTLE on Hero (Desktop only) ─── */
   const heroBg = document.querySelector('.hero__bg');
   if (heroBg && window.innerWidth > 768) {
     window.addEventListener('scroll', () => {
